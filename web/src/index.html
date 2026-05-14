@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCAPE – Zombie Escape Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">ESCAPE</div>
+        
+        <div class="control-group">
+            <label>Algorithm</label>
+            <select id="algorithm-select" title="Select Pathfinding Algorithm">
+                <option value="dijkstra">Dijkstra (Optimal Greedy)</option>
+                <option value="astar">A* (Greedy + Heuristic)</option>
+                <option value="greedy">Greedy Best-First</option>
+                <option value="dfs">Brute Force (DFS)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Simulation Speed</label>
+            <input type="range" id="speed-slider" min="1" max="100" value="50" title="Adjust Simulation Speed">
+            <div class="speed-display" id="speed-val">50ms</div>
+        </div>
+
+        <div class="control-group">
+            <label>Map Generation</label>
+            <button id="generate-maze" class="mt-8">Random Obstacles</button>
+            <button id="reset-btn" class="mt-8">Clear Grid</button>
+        </div>
+
+        <button id="start-btn" class="primary">START SIMULATION</button>
+
+        <div class="stats-panel">
+            <label>Performance Analysis</label>
+            <div class="stat-item"><span>Status</span><span id="status-val" class="stat-value">Idle</span></div>
+            <div class="stat-item"><span>Exec Time</span><span id="time-val" class="stat-value">0 ms</span></div>
+            <div class="stat-item"><span>Nodes Visited</span><span id="visited-val" class="stat-value">0</span></div>
+            <div class="stat-item"><span>Path Length</span><span id="path-val" class="stat-value">0</span></div>
+        </div>
+
+        <div class="stats-panel mt-20">
+            <label>Huffman Compression</label>
+            <div id="huffman-info" class="font-sm color-dim">Run simulation first.</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div id="algo-info-bar" class="algo-info-bar">
+            <strong>Selected:</strong> <span id="algo-title">Dijkstra</span> — <span id="algo-desc">Greedy Graph Algorithm. Guarantees the shortest weighted path.</span>
+        </div>
+        <div id="grid" class="grid-container"></div>
+        <div class="legend">
+            <span>🟢 Start (1)</span>
+            <span>🔴 Exit (1)</span>
+            <span>⬛ Wall (∞)</span>
+            <span class="legend-explored">■ Explored</span>
+            <span class="legend-path">■ Path</span>
+            <span>🧟 Zombie (15)</span>
+            <span>Numbers = Movement Cost</span>
+        </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar-right">
+        <div class="sidebar-header">ALGO KNOWLEDGE</div>
+        <div class="algo-details">
+            <h3 id="right-algo-title">Dijkstra</h3>
+            <p id="right-algo-desc">An optimal algorithm that finds the shortest path by exploring all nodes in increasing order of cumulative cost from the start.</p>
+            
+            <div class="complexity-box">
+                <div class="comp-item">
+                    <label>Time Complexity</label>
+                    <span id="time-comp">O(E + n log n)</span>
+                </div>
+                <div class="comp-item">
+                    <label>Space Complexity</label>
+                    <span id="space-comp">O(n)</span>
+                </div>
+            </div>
+
+            <div class="pros-cons">
+                <label>✅ Pros</label>
+                <ul id="algo-pros">
+                    <li>Guaranteed shortest path.</li>
+                    <li>Handles weighted edges.</li>
+                </ul>
+                <label>❌ Cons</label>
+                <ul id="algo-cons">
+                    <li>Slower than heuristic searches.</li>
+                    <li>No directional intelligence.</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
+</body>
+</html>
